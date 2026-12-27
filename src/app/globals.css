@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+/*
+ * Campus Here — warm, rounded, colour-blocked.
+ *
+ * A cream ground, soft white cards, generous radii and a five-colour module
+ * palette. Headlines are large and sentence case; colour does the work that
+ * rules and uppercase used to.
+ *
+ * Token *names* are unchanged on purpose — every component already consumes
+ * them, so the whole app moves together.
+ */
+@theme {
+  /* Canvas & ink */
+  --color-bg: #f5f1e4;
+  --color-surface: #efeade;
+  --color-surface-raised: #ffffff;
+  --color-border: #2c2e2a;
+  --color-border-subtle: #e2ddd0;
+  --color-ink: #2c2e2a;
+  --color-ink-secondary: #5c5f57;
+  --color-ink-tertiary: #8b8d84;
+
+  /*
+   * The module palette. Each area of the app takes one as its field colour,
+   * so a screen is recognisable before a word of it is read.
+   */
+  --color-lime: #8ed462;
+  --color-sun: #f9d314;
+  --color-coral: #ff705d;
+  --color-sky: #2ba0ff;
+  --color-lilac: #ebc1ff;
+
+  /* Sky doubles as the action colour, as on the reference. */
+  --color-brand-50: #e6f4ff;
+  --color-brand-100: #c7e6ff;
+  --color-brand-200: #96d1ff;
+  --color-brand-300: #5fb8ff;
+  --color-brand-400: #2ba0ff;
+  --color-brand-500: #2ba0ff;
+  --color-brand-600: #1b8ae6;
+  --color-brand-700: #0b62a8;
+  --color-primary: #2ba0ff;
+  --color-primary-hover: #1b8ae6;
+  --color-primary-soft: #e6f4ff;
+
+  /* Status. Fields stay light; the -ink variants carry AA text contrast. */
+  --color-success: #4ea832;
+  --color-success-soft: #e9f5e0;
+  --color-success-ink: #2f6b1c;
+  --color-warning: #f9d314;
+  --color-warning-soft: #fdf4cc;
+  --color-warning-ink: #7a5c00;
+  --color-error: #ff705d;
+  --color-error-soft: #ffe7e3;
+  --color-error-ink: #b23c2c;
+  --color-info: #2ba0ff;
+  --color-info-soft: #e6f4ff;
+  --color-info-ink: #0b62a8;
+
+  /* Rounded, at three scales plus the big section radius. */
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 32px;
+  --radius-field: 12px;
+  --radius-section: 44px;
+
+  /* Soft and low, never a hard drop. */
+  --shadow-card: 0 1px 2px rgba(44, 46, 42, 0.04), 0 10px 26px -14px rgba(44, 46, 42, 0.12);
+  --shadow-raised: 0 2px 6px rgba(44, 46, 42, 0.06), 0 22px 44px -20px rgba(44, 46, 42, 0.18);
+  --shadow-glow: 0 0 0 4px var(--color-primary-soft);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/*
+ * The public site owns a deliberately quieter product palette than the app.
+ * These variables keep light/dark rendering local to the landing route, so a
+ * visitor's marketing-site preference never changes an authenticated screen.
+ */
+.landing-theme {
+  --landing-bg: #f5f6f8;
+  --landing-surface: #ffffff;
+  --landing-surface-2: #f0f1f5;
+  --landing-soft: #eceef3;
+  --landing-line: #dde0e7;
+  --landing-line-strong: #c8ccd6;
+  --landing-text: #181925;
+  --landing-muted: #666875;
+  --landing-faint: #8b8d98;
+  --landing-navy: #28265f;
+  --landing-navy-soft: #e9e9f3;
+  --landing-panel: #ffffff;
+  --landing-panel-raised: #f7f8fa;
+  --landing-shadow: 0 28px 70px -42px rgba(25, 26, 46, 0.38);
+  color-scheme: light;
+  background: var(--landing-bg);
+  color: var(--landing-text);
+}
+
+.landing-theme[data-theme="dark"] {
+  --landing-bg: #101116;
+  --landing-surface: #17181f;
+  --landing-surface-2: #1b1d25;
+  --landing-soft: #22242d;
+  --landing-line: #2b2e38;
+  --landing-line-strong: #3c3f4b;
+  --landing-text: #f1f2f6;
+  --landing-muted: #a3a5b0;
+  --landing-faint: #7f818d;
+  --landing-navy: #7775bf;
+  --landing-navy-soft: #24243a;
+  --landing-panel: #17181f;
+  --landing-panel-raised: #1d1f27;
+  --landing-shadow: 0 30px 80px -44px rgba(0, 0, 0, 0.85);
+  color-scheme: dark;
+}
+
+.landing-grid {
+  background-image:
+    linear-gradient(var(--landing-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--landing-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    letter-spacing: -0.006em;
+  }
+
+  /* A soft ring, matching the rounded language. */
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-sun);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.03em;
+  }
+}
+
+/* --- typographic utilities ------------------------------------------- */
+
+/** Large sentence-case headline. Set tight, never uppercased. */
+@utility display {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+/** The small supporting label. Plain sentence case, no tracking-out. */
+@utility label-xs {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+/** Codes that must not be misread — USNs, group codes. */
+@utility mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/** Big figures. Tabular so columns of numbers line up. */
+@utility numeral {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+/** A quiet ordinal, used where a row or step needs a number. */
+@utility index-num {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-ink-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/**
+ * The hand-drawn underline the reference puts beneath one word of a
+ * headline. Drawn as a background so it wraps with the text and never
+ * affects layout.
+ */
+@utility squiggle {
+  /*
+   * Drawn as a positioned pseudo-element rather than a background on the
+   * text. An inline box paints its background over the font's content area,
+   * not the line box, so `background-position: 100%` lands unpredictably
+   * once line-height is set below 1.
+   */
+  position: relative;
+  display: inline-block;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.02em;
+    height: 0.14em;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7c10-6 20 4 30 0s20-6 30-2 20 6 30 2 18-4 26-1' fill='none' stroke='%23C9A0E8' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 1.6em 100%;
+  }
+}
+
+/* --- section fields ---------------------------------------------------- */
+
+/**
+ * A full-bleed colour block with the reference's oversized corner radius.
+ * `section-field` sets the shape; a colour class supplies the ground.
+ */
+@utility section-field {
+  border-radius: var(--radius-section);
+  overflow: clip;
+}
+
+/* --- motion ----------------------------------------------------------- */
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@utility skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(44, 46, 42, 0.05),
+    rgba(44, 46, 42, 0.1),
+    rgba(44, 46, 42, 0.05)
+  );
+  background-size: 200% 100%;
+  border-radius: var(--radius-field);
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+/** Screen-reader-only text that becomes visible on focus (skip links). */
+@utility sr-only-focusable {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+
+  &:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+}
